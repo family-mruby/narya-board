@@ -1,0 +1,7 @@
+(version 1)
+(rule "DSI_intra_pair_skew"
+  (condition "A.NetClass == 'DSI_100R' && A.NetName == 'DSI_*'")
+  (constraint skew (max 0.5mm) (within_diff_pairs)))
+(rule "DSI_length"
+  (condition "A.NetName == 'DSI_*'")
+  (constraint length (max 20mm)))
