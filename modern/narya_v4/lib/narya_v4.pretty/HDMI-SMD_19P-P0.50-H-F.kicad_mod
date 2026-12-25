@@ -52,9 +52,15 @@
 	(pad 22 thru_hole oval (at 7.25 -2.62 0.00) (size 1.50 3.30) (layers *.Cu *.Mask)(drill oval 0.9000235999999999 2.6998676))
 	(pad 23 thru_hole oval (at -7.25 -2.62 0.00) (size 1.50 3.30) (layers *.Cu *.Mask)(drill oval 0.9000235999999999 2.6998676))
 	(fp_circle (center 7.40 -3.70) (end 7.50 -3.70) (layer F.Fab) (width 0.20))
-	(model "${EASYEDA2KICAD}/easyeda2kicad.3dshapes/HDMI-SMD_L15.0-W12.4-H6.1-P0.5.wrl"
-		(offset (xyz 0.000 -1.740 2.200))
-		(scale (xyz 1 1 1))
-		(rotate (xyz 0 0 0))
+	(model "${KIPRJMOD}/lib/narya_v4.3dshapes/HDMI-SMD_L15.0-W12.4-H6.1-P0.5.stpz"
+		(offset
+			(xyz 0 -7.25 2.95)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
 	)
 )

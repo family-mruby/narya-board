@@ -309,9 +309,9 @@
 		(uuid "6d5ff12e-54a9-44d6-b6af-0182c2cb1f00")
 	)
 	(embedded_fonts no)
-	(model "${EASYEDA2KICAD}/easyeda2kicad.3dshapes/TF-SMD_TF-PUSH.wrl"
+	(model "${KIPRJMOD}/lib/narya_v4.3dshapes/TF-SMD_TF-PUSH.stpz"
 		(offset
-			(xyz 0 -2.09 0.6)
+			(xyz 0 -2.45 0)
 		)
 		(scale
 			(xyz 1 1 1)

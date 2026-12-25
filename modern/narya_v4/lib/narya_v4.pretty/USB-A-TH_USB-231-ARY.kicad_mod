@@ -23,9 +23,15 @@
 	(pad 6 thru_hole circle (at 6.57 1.35 0.00) (size 3.30 3.30) (layers *.Cu *.Mask)(drill 2.5000203999999995))
 	(fp_circle (center -6.72 -2.43) (end -6.69 -2.43) (layer F.Fab) (width 0.06))
 	(fp_circle (center -3.53 -1.52) (end -3.33 -1.52) (layer Cmts.User) (width 0.40))
-	(model "${EASYEDA2KICAD}/easyeda2kicad.3dshapes/USB-A-TH_USB-231-ARY.wrl"
-		(offset (xyz 0.000 -4.650 0.000))
-		(scale (xyz 1 1 1))
-		(rotate (xyz 0 0 0))
+	(model "${KIPRJMOD}/lib/narya_v4.3dshapes/USB-A-TH_USB-231-ARY.stpz"
+		(offset
+			(xyz 0 -4.47 3.99)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
 	)
 )

@@ -106,4 +106,15 @@
 (fp_line (start 3.86 -3.86) (end 3.86 -3.4) (stroke (width 0.12) (type solid)) (layer "F.SilkS"))
 (fp_line (start -3.86 -3.86) (end -3.4 -3.86) (stroke (width 0.12) (type solid)) (layer "F.SilkS"))
 (fp_line (start -3.86 -3.86) (end -3.86 -3.4) (stroke (width 0.12) (type solid)) (layer "F.SilkS"))
+	(model "${KIPRJMOD}/lib/narya_v4.3dshapes/QFN-64-1EP_7.5x7.5mm_P0.4mm_LT8912B.stpz"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
 (fp_circle (center -3.7 4.7) (end -3.55 4.7) (stroke (width 0.1) (type solid)) (fill yes) (layer "F.SilkS")))

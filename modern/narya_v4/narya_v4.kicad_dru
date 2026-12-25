@@ -13,7 +13,7 @@
   (constraint length (max 20mm)))
 (rule "TMDS_length"
   (condition "A.NetName == 'TMDS_*'")
-  (constraint length (min 5.6mm) (max 6.3mm)))
+  (constraint length (min 7.6mm) (max 8.3mm)))
 (rule "through_hole_to_board_edge"
   (condition "A.Pad_Type == 'Through-hole'")
   (constraint edge_clearance (min 1mm)))

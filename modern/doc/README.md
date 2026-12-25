@@ -7,7 +7,7 @@ Stamp-P4 / P4X と LT8912B で HDMI 出力を持つ小型ボード（`narya_v4`�
 
 | 項目 | 内容 |
 |---|---|
-| 最新の基板 | **rev0.3**（全回路・全配線の試作設計、52×70.5 mm） |
+| 最新の基板 | **rev0.8**（全回路・全配線の試作設計、54×70.5 mm） |
 | 段階 | 発注前。レビューと事前確認が残っている（[verification.md](verification.md) の「発注前チェック」） |
 | 実機 | 未製造 |
 | 更新日 | 2026-12-25 |
@@ -63,6 +63,17 @@ modern/
 
 生成物（部品表、画像）は手で編集しない。
 
+フットプリント（`narya_v4/lib/narya_v4.pretty/`）の出どころは次のとおり。新しい部品は、まず LCSC / EasyEDA の公式データを easyeda2kicad で変換して使う。
+
+| 部品 | 出どころ |
+|---|---|
+| HDMI、USB-A、microSD、LINE、GROVE、DAC、スイッチ、RTC | Retro のライブラリー（EasyEDA のデータを変換したもの） |
+| Stamp | M5Stack 公式の KiCad データ |
+| LT8912B | 自作。EasyEDA にデータがないため（2026-12-25） |
+| RGB LED、そのほかの標準部品 | KiCad 付属 |
+
+3D モデルは `narya_v4/lib/narya_v4.3dshapes/`（圧縮 STEP の `.stpz`）に置き、フットプリントから `${KIPRJMOD}` で参照する。コネクタ、DAC、ボタンは Retro で使った EasyEDA のデータ、LT8912B と RGB LED はフットプリントに合わせて作った簡易形状。標準部品は KiCad 付属、Stamp は M5Stack のフットプリントに内蔵のモデルを使う。
+
 ## 書き方のルール
 
 1. **日本語で、結論から書く。** 理由は後に続ける
@@ -102,6 +113,17 @@ modern/
 5. 方針が変わったなら `decisions.md` に追記する
 6. `verification.md` の「設計チェックの結果」に 1 行足す
 7. この README の「現在の状態」を直す
+
+### JLCPCB に実装を注文するとき
+
+1. 在庫のない部品（Stamp、LT8912B）を先に調達し、JLCPCB の倉庫への到着を待つ（[design.md](design.md) §10）
+2. `verification.md` の「発注前チェック」をすべて済にする。版数を `rev1.0` に上げる
+3. KiCad の Fabrication Toolkit（Retro と同じプラグイン）で書き出す。設定は「自動の位置・角度補正」「ゾーンの塗り直し」「DNP を除く」を有効にする
+4. できた `production/` の 3 ファイルを使う: ガーバー（`narya_v4.zip`）、部品表（`bom.csv`）、部品座標（`positions.csv`）
+5. 注文画面で「PCB Assembly」を選び、表面だけの実装にする。部品の向きをプレビューで 1 つずつ確かめる
+6. 向きが違う部品は、回路図のその部品に `FT Rotation Offset`（反時計回りの角度）を足し、書き出し直す
+
+2026-12-25 に rev0.6 で試し、部品表と部品座標の 120 点が回路図とすべて一致した。向きは JLCPCB の画面で未確認。
 
 ### 実機で確認したとき
 

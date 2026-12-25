@@ -273,9 +273,9 @@
 		(uuid "d8e54be5-81dd-454a-a20e-aa906693b98f")
 	)
 	(embedded_fonts no)
-	(model "${EASYEDA2KICAD}/easyeda2kicad.3dshapes/AUDIO-SMD_L11.8-W6.0-H5.0-4P.wrl"
+	(model "${KIPRJMOD}/lib/narya_v4.3dshapes/AUDIO-SMD_L11.8-W6.0-H5.0-4P.stpz"
 		(offset
-			(xyz -0.18 1.87 0.5)
+			(xyz 0 4.27 0)
 		)
 		(scale
 			(xyz 1 1 1)
