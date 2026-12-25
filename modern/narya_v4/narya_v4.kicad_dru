@@ -1,7 +1,19 @@
 (version 1)
 (rule "DSI_intra_pair_skew"
-  (condition "A.NetClass == 'DSI_100R' && A.NetName == 'DSI_*'")
-  (constraint skew (max 0.5mm) (within_diff_pairs)))
+  (condition "A.NetName == '/DSI_*' || A.NetName == 'DSI_*'")
+  (constraint skew (max 0.1mm) (within_diff_pairs)))
+(rule "TMDS_intra_pair_skew"
+  (condition "A.NetName == 'TMDS_*'")
+  (constraint skew (max 0.1mm) (within_diff_pairs)))
+(rule "USB_intra_pair_skew"
+  (condition "A.NetName == 'USBH_*'")
+  (constraint skew (max 0.3mm) (within_diff_pairs)))
 (rule "DSI_length"
   (condition "A.NetName == 'DSI_*'")
   (constraint length (max 20mm)))
+(rule "TMDS_length"
+  (condition "A.NetName == 'TMDS_*'")
+  (constraint length (min 5.6mm) (max 6.3mm)))
+(rule "through_hole_to_board_edge"
+  (condition "A.Pad_Type == 'Through-hole'")
+  (constraint edge_clearance (min 1mm)))
