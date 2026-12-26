@@ -1,0 +1,29 @@
+partdown 3
+assembly "narya_v4 ケース 透明窓版" {
+  use bottom = part("bottom.part")
+  use cell = part("cell.part")
+  use board = part("board.part")
+  use ports = part("ports.part")
+  use chips = part("chips.part")
+  use lid = part("lid.part")
+  use window = part("window.part", w: lid.win_w, l: lid.win_l, t: lid.win_t, r: lid.win_r)
+  use screws = part("screw.part", copies: 4)
+  use nuts = part("nut.part", copies: 4)
+
+  joint cell_seat = fixed(bottom.base, cell.base, same_way: true)
+  // 基板は真上から下ケースに置く
+  joint board_drop = prismatic(bottom.base, board.base, same_way: true, limit: 0..30 mm, at: 0 mm)
+  joint ports_on = fixed(board.base, ports.base, same_way: true)
+  joint chips_on = fixed(board.base, chips.base, same_way: true)
+  // 上ケースは真上からかぶせる
+  joint lid_drop = prismatic(board.base, lid.base, same_way: true, limit: 0..30 mm, at: 0 mm)
+  // アクリル板は上ケースの裏から縁に当てて接着する
+  joint window_glue = fixed(lid.window_seat, window.glue_face, same_way: true)
+  joint heads = fixed(lid.screw_seats, screws.seat, same_way: true)
+  joint nut_seats = fixed(bottom.nut_seats, nuts.seat, same_way: true)
+
+  fit threads = threaded(screws, nuts)
+  // ナットは六角穴のリブで軽く押さえる
+  fit nut_press = pinched(nuts, bottom, by: 0.2 mm)
+  check no_collisions(sweep: [])
+}

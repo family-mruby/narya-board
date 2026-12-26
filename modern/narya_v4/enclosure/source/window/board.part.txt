@@ -1,0 +1,14 @@
+partdown 3
+part "基板 narya_v4" {
+  material "FR4" (density: 1850 kg/m3)
+  color "#23603f"
+  bought
+  designation "narya_v4 rev0.10"
+  // 外形と穴は KiCad の値
+  sketch plan on xy(8 mm) { outline = rect(54 mm, 70.5 mm, corner: 4 mm) - repeat(circle(d: 3.2 mm), at: grid(center: [0, 0], count: [2, 2], step: [46 mm, 62.5 mm])) }
+  pcb = extrude(plan, 1.6 mm)
+  // rough: Stamp は基板だけの板。上の部品は省いた
+  sketch stamp_plan on pcb.top { stamp = rect(22 mm, 29.8 mm, center: [1.5 mm, -19.95 mm], corner: 1 mm) }
+  stamp = extrude(stamp_plan, 1 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,47 @@
+partdown 3
+part "0.96 インチ有機 EL 表示器" {
+  material "FR4" (density: 1850 kg/m3)
+  color "#14161c"
+  bought
+  designation "秋月電子 115870 0.96 インチ 128×64 I2C 有機 EL 表示器"
+
+  // rough: 厚さ、ガラスと点灯範囲の大きさと位置、曲げたピンの高さは商品ページにない仮の値。届いたら測って直す
+  param glass_t = 1.5 mm in 1.2..2 mm "ガラスの厚さ（仮）"
+  param pcb_t = 1.2 mm in 0.8..1.6 mm "表示器の基板の厚さ（仮）"
+  param glass_w = 24.7 mm in 22..27 mm "ガラスの幅（仮）"
+  param glass_l = 16.9 mm in 14..20 mm "ガラスの長さ（仮）"
+  param lit_w = 21.7 mm in 20..22.5 mm "点灯範囲の幅（仮）"
+  param lit_l = 10.9 mm in 10..12 mm "点灯範囲の長さ（仮）"
+  param lit_dy = 1.5 mm in -2..2.5 mm "点灯範囲の中心のずれ（仮）"
+  param pin_drop = 3 mm in 1.5..3.2 mm "表示器の基板の裏から曲げたピンの中心まで（仮）"
+  let back = glass_t + pcb_t
+  let pin_x = [-3.81 mm, -1.27 mm, 1.27 mm, 3.81 mm]
+
+  // ガラス。前の面が z = 0
+  sketch glass_plan on xy { glass_outline = rect(glass_w, glass_l) }
+  glass = extrude(glass_plan, glass_t, down: true)
+  // 基板 25.2 × 26 mm、穴 φ2 が 21 × 21.8 mm 間隔。下の切り欠きは配線フィルムの通り道
+  sketch pcb_plan on xy(-glass_t) { pcb_outline = rect(25.2 mm, 26 mm) - repeat(circle(d: 2 mm), at: grid(center: [0, 0], count: [2, 2], step: [21 mm, 21.8 mm])) - rect(10 mm, 4.8 mm, center: [0, -13 mm]) }
+  pcb = extrude(pcb_plan, pcb_t, down: true)
+  // 点灯範囲。見分けるための浅いくぼみ
+  sketch lit_plan on xy { lit_area = rect(lit_w, lit_l, center: [0, lit_dy]) }
+  lit = cut(lit_plan, depth: 0.05 mm)
+  // rough: 裏の部品は高さ 1 mm の箱
+  sketch parts_plan on xy(-back) { parts_box = rect(14 mm, 9 mm, center: [0, -1 mm]) }
+  back_parts = extrude(parts_plan, 1 mm, down: true)
+  // はんだ付け済みのピンの黒い台
+  sketch header_plan on xy(-back) { header_box = rect(10.16 mm, 2.5 mm, center: [0, 11.6 mm]) }
+  header = extrude(header_plan, pin_drop - 0.5 mm, down: true)
+  // 表示器の外側へ直角に曲げ、短く切ったピン
+  pin_a = tube(along: [[pin_x[0], 11.6 mm, -back - 0.3 mm], [pin_x[0], 11.6 mm, -back - pin_drop], [pin_x[0], 14.4 mm, -back - pin_drop]], d: 0.7 mm, bend: 0.4 mm)
+  pin_b = tube(along: [[pin_x[1], 11.6 mm, -back - 0.3 mm], [pin_x[1], 11.6 mm, -back - pin_drop], [pin_x[1], 14.4 mm, -back - pin_drop]], d: 0.7 mm, bend: 0.4 mm)
+  pin_c = tube(along: [[pin_x[2], 11.6 mm, -back - 0.3 mm], [pin_x[2], 11.6 mm, -back - pin_drop], [pin_x[2], 14.4 mm, -back - pin_drop]], d: 0.7 mm, bend: 0.4 mm)
+  pin_d = tube(along: [[pin_x[3], 11.6 mm, -back - 0.3 mm], [pin_x[3], 11.6 mm, -back - pin_drop], [pin_x[3], 14.4 mm, -back - pin_drop]], d: 0.7 mm, bend: 0.4 mm)
+  // はんだ付け部にかぶせる熱収縮チューブ
+  sketch sleeve_plan on xz(-14.4 mm) { sleeves = repeat(circle(d: 1.6 mm), at: [[pin_x[0], -back - pin_drop], [pin_x[1], -back - pin_drop], [pin_x[2], -back - pin_drop], [pin_x[3], -back - pin_drop]]) }
+  sleeves = extrude(sleeve_plan, 1.7 mm)
+
+  color pcb "#1d3f8f"
+  color lit.floor "#07090f"
+  frame front = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

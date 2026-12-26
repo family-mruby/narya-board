@@ -1,0 +1,17 @@
+partdown 3
+part "アクリル窓" {
+  material "Acrylic"
+  color "#dff1f2"
+  bought
+  designation "カット済み透明アクリル板 厚さ {t:mm} mm、{w:mm} × {l:mm} mm、四隅 R{r:mm}"
+
+  param w = 28 mm in 20..29 mm "幅"
+  param l = 32 mm in 20..33 mm "長さ"
+  param t = 2 mm in 1.5..2 mm "厚さ"
+  param r = 3 mm in 2..5 mm "角丸"
+
+  // 注文する寸法そのままの板
+  sketch outline on xy { sheet_outline = rect(w, l, corner: r) }
+  sheet = extrude(outline, t)
+  frame glue_face = place(sheet.end, at: [0, 0])
+}

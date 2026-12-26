@@ -1,0 +1,56 @@
+partdown 3
+part "端子とスイッチ" {
+  material "304 stainless"
+  color "#b9bcc0"
+  bought
+  designation ""
+  // rough: 3D モデルから測った外寸の箱。差し込み口の中の形は省いた
+  sketch usb_a_plan on xy(10.09 mm) { r = rect(14 mm, 14.44 mm, center: [-21 mm, -18.35 mm]) }
+  usb_a = extrude(usb_a_plan, 7 mm)
+  // USB-A の差し込み口
+  sketch usb_a_mouth on yz(-19 mm) { r = rect(12.6 mm, 5.2 mm, center: [-18.35 mm, 13.59 mm]) }
+  usb_a_hole = cut(usb_a_mouth, depth: 9.5 mm)
+  // HDMI
+  sketch hdmi_plan on xy(9.77 mm) { r = rect(11 mm, 15 mm, center: [22.5 mm, 4.75 mm]) }
+  hdmi = extrude(hdmi_plan, 5.56 mm)
+  // HDMI の差し込み口
+  sketch hdmi_mouth on yz(28.5 mm) { r = rect(14 mm, 4.5 mm, center: [4.75 mm, 12.55 mm]) }
+  hdmi_hole = cut(hdmi_mouth, depth: 8 mm)
+  // microSD
+  sketch sd_plan on xy(9.6 mm) { r = rect(15.2 mm, 14.75 mm, center: [-20.1 mm, 0.05 mm]) }
+  sd = extrude(sd_plan, 2.05 mm)
+  // LINE の胴
+  sketch line_plan on xy(9.6 mm) { r = rect(6 mm, 12 mm, center: [-13.4 mm, 27.95 mm]) }
+  line = extrude(line_plan, 5 mm)
+  // LINE の丸い口
+  sketch line_nose_plan on xz(-36.1 mm) { r = circle(d: 5 mm, center: [-13.4 mm, 12.1 mm]) - circle(d: 3.6 mm, center: [-13.4 mm, 12.1 mm]) }
+  line_nose = extrude(line_nose_plan, 2.6 mm)
+  // GROVE
+  sketch grove_plan on xy(9.6 mm) { r = rect(10 mm, 8 mm, center: [0.4 mm, 31.2 mm]) }
+  grove = extrude(grove_plan, 5.1 mm)
+  // GROVE の差し込み口
+  sketch grove_mouth on xz(-29 mm) { r = rect(8.4 mm, 3.8 mm, center: [0.4 mm, 12.1 mm]) }
+  grove_hole = cut(grove_mouth, depth: 7 mm)
+  // Stamp の USB-C
+  sketch usbc_plan on xz(28.4 mm) { r = slot(from: [-1.4 mm, 12.23 mm], to: [4.3 mm, 12.23 mm], width: 3.26 mm) }
+  usbc = extrude(usbc_plan, 7.4 mm)
+  // USB-C の差し込み口
+  sketch usbc_mouth on xz(36 mm) { r = slot(from: [-1.4 mm, 12.23 mm], to: [4.3 mm, 12.23 mm], width: 2.5 mm) }
+  usbc_hole = cut(usbc_mouth, depth: 6 mm)
+  // 横押しスイッチ 3 個
+  sketch switch_plan on xy(9.6 mm) { s = rect(2.4 mm, 4.7 mm, center: [25.45 mm, 24.05 mm]) + rect(2.4 mm, 4.7 mm, center: [25.45 mm, 18.25 mm]) + rect(2.4 mm, 4.7 mm, center: [-25.45 mm, 24.9 mm]) }
+  switches = extrude(switch_plan, 1.9 mm)
+  // スイッチの押す部分
+  sketch button_plan on xy(10.25 mm) { b = rect(2 mm, 2.3 mm, center: [26.44 mm, 24.05 mm]) + rect(2 mm, 2.3 mm, center: [26.44 mm, 18.25 mm]) + rect(2 mm, 2.3 mm, center: [-26.44 mm, 24.9 mm]) }
+  buttons = extrude(button_plan, 0.6 mm)
+  // 電池コネクタ J7（53398-0271、縦向き）。位置は仮
+  sketch j7_plan on xy(9.6 mm) { r = rect(7.65 mm, 4.2 mm, center: [-14.6 mm, -32.35 mm]) }
+  j7 = extrude(j7_plan, 4.7 mm)
+  // 表示器用コネクタ J8（1.25 mm 4 ピン、縦向き）。左から GND、3V3、SCL、SDA
+  sketch j8_plan on xy(9.6 mm) { r = rect(10.15 mm, 4.2 mm, center: [16.3 mm, 25.85 mm]) }
+  j8 = extrude(j8_plan, 4.7 mm)
+  // rough: J8 の差し込み口。中のピンは省いた
+  sketch j8_mouth on xy(14.3 mm) { r = rect(7.4 mm, 3 mm, center: [16.3 mm, 25.85 mm]) }
+  j8_hole = cut(j8_mouth, depth: 3.7 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

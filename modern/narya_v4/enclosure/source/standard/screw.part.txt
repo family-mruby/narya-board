@@ -1,0 +1,18 @@
+partdown 3
+part "M3 ねじ" {
+  material "304 stainless"
+  color "#c4c7ca"
+  bought
+  param length = 16 mm in 10..30 mm "長さ"
+  designation "ISO 4762 M3 x {length:mm}"
+  // 六角穴付きの頭
+  sketch head_plan on xy { r = circle(d: 5.5 mm) }
+  head = extrude(head_plan, 3 mm)
+  // 六角穴
+  sketch key_plan on head.top { r = ngon(6, across: 2.5 mm) }
+  key = cut(key_plan, depth: 1.5 mm)
+  // ねじ部
+  sketch shank_plan on xy { r = circle(d: 3 mm) }
+  shank = extrude(shank_plan, length, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,183 @@
+partdown 3
+part "上ケース" {
+  material "PETG"
+  color "#e9e1cf"
+  made by print(walls: 4, infill: 25)
+  or made by print(process: "SLS"), material "PA12"
+
+  param wall = 2 mm in 1.6..3 mm "側壁の厚さ"
+  param roof_t = 2 mm in 1.6..3 mm "天板の厚さ"
+  // rough: C6 アドオンを重ねた高さは USB-A（基板表面から 7.5 mm）と同じくらいと仮定。天井までは 8.9 mm
+  param top_z = 20.5 mm in 20..28 mm "天面の高さ"
+  param seat_z = 16.4 mm in 14..24 mm "ねじ頭の座面の高さ"
+  param head_d = 6.2 mm in 6..7 mm "ねじ頭の穴の直径"
+  param screw_d = 3.4 mm in 3.2..3.8 mm "ねじ穴の直径"
+  param flex_t = 1.4 mm in 1.2..1.8 mm "ボタンのしなる部分の厚さ"
+
+  param win_w = 28 mm in 20..29 mm "アクリル板の幅"
+  param win_l = 20 mm in 16..33 mm "アクリル板の長さ"
+  param win_t = 2 mm in 1.5..2 mm "アクリル板の厚さ"
+  param win_r = 3 mm in 2..5 mm "アクリル板の角丸"
+  // rough: 注文カットの寸法誤差を片側 0.3 と見込む。店の公差を見て調整する
+  param win_gap = 0.3 mm in 0.15..0.5 mm "アクリル板のまわりのすき間"
+  param win_lip = 2 mm in 1.5..3 mm "アクリル板を受ける縁の幅"
+
+  let lip_t = 1 mm
+  // why: 表示器の基板が LINE、GROVE、C6 アドオンのどれにも重ならない位置
+  param win_y = 8 mm in 6..8.5 mm "窓と表示器の中心の前後位置"
+  let rim_z = 9.3 mm
+  let in_x = 55 mm
+  let in_y = 71.5 mm
+  let board_top = 9.6 mm
+  let roof_z = top_z - roof_t
+  let posts = [[23 mm, 31.25 mm], [-23 mm, 31.25 mm], [-23 mm, -31.25 mm], [23 mm, -31.25 mm]]
+  let corner_fill = formula(r, is: repeat(circle(r: r), at: posts) + repeat(rect(5.2 mm, 5.2 mm, corner: 0.5 mm), at: grid(center: [0, 0], count: [2, 2], step: [51.2 mm, 67.7 mm])))
+
+  // 外形。下ケースと同じ輪郭
+  sketch outer_plan on xy(rim_z) { outline = rect(in_x + 2 * wall, in_y + 2 * wall, corner: 6.5 mm) }
+  body = extrude(outer_plan, top_z - rim_z)
+  // 手に当たる角を落とす。天面を下にして印刷できる 45 度
+  soft_edge = chamfer(edges(body.top, body.sides), 1.5 mm)
+  // 部品が入る空間
+  sketch cavity_plan on xy(roof_z) { outline = rect(in_x, in_y, corner: 4.5 mm) }
+  cavity = cut(cavity_plan, depth: roof_z - rim_z)
+  // ねじ頭を包む太い柱
+  sketch post_high_plan on xy(board_top + 3 mm) { outline = corner_fill(4.4 mm) & rect(in_x + 1 mm, in_y + 1 mm, corner: 5 mm) }
+  post_high = extrude(post_high_plan, roof_z - board_top - 2.5 mm)
+  // 基板を上から押さえる部分。配線禁止の範囲に収める
+  sketch post_tip_plan on xy(board_top) { outline = corner_fill(3.4 mm) & rect(in_x + 1 mm, in_y + 1 mm, corner: 5 mm) }
+  post_tip = extrude(post_tip_plan, 3.5 mm)
+  // LED の光を天面まで導く筒の外側
+  sketch light_plan on xy(board_top + 2.4 mm) { block = slot(from: [12.2 mm, 32.9 mm], to: [16.4 mm, 32.9 mm], width: 5 mm) }
+  light_block = extrude(light_plan, roof_z - board_top - 1.9 mm)
+  // 状態 LED と電源 LED の光の通り道
+  light_pipes = hole(body.top, at: [[12.2 mm, 32.9 mm], [16.4 mm, 32.9 mm]], d: 2.6 mm)
+  // M3 ねじの穴と、頭が沈む座ぐり
+  screw_holes = hole(body.top, at: posts, d: screw_d, counterbore_d: head_d, counterbore_depth: top_z - seat_z)
+  // GPIO ヘッダーを後からはんだ付けしても、樹脂の土台が柱に当たらない逃げ。天板は開けない
+  sketch header_plan on xy(board_top + 3 mm) { r = rect(6 mm, 26 mm, center: [17.4 mm, -17.75 mm]) }
+  header_relief = cut(header_plan, depth: 3.5 mm)
+
+  // HDMI プラグの樹脂部が入るくぼみ
+  sketch hdmi_plan on yz(30.5 mm) { r = rect(22.15 mm, 11.9 mm, center: [4.925 mm, 12.55 mm], corner: 0.6 mm) }
+  hdmi_recess = cut(hdmi_plan, depth: 2.1 mm)
+  // HDMI 端子が通る窓
+  sketch hdmi_hole_plan on yz(30.5 mm) { r = rect(15.8 mm, 8.75 mm, center: [4.75 mm, 11.375 mm]) }
+  hdmi_window = cut(hdmi_hole_plan, depth: 3.2 mm)
+  // USB-A プラグの樹脂部が入るくぼみ
+  sketch usb_plan on yz(-28.4 mm) { r = rect(18.6 mm, 10.3 mm, center: [-18.35 mm, 13.45 mm], corner: 1.5 mm) }
+  usb_recess = cut(usb_plan, depth: 2.1 mm)
+  // USB-A 端子が通る窓
+  sketch usb_hole_plan on yz(-27.3 mm) { r = rect(15.4 mm, 10.5 mm, center: [-18.35 mm, 12.25 mm]) }
+  usb_window = cut(usb_hole_plan, depth: 3.2 mm)
+  // microSD を爪で押し込める開口
+  sketch sd_plan on yz(-27.3 mm) { r = rect(15.6 mm, 6 mm, center: [0.05 mm, 10.5 mm], corner: 1 mm) }
+  sd_window = cut(sd_plan, depth: 3.2 mm)
+  // LINE プラグの胴が入る丸いくぼみ
+  sketch line_plan on xz(-36.65 mm) { r = circle(d: 11 mm, center: [-13.4 mm, 12.1 mm]) }
+  line_recess = cut(line_plan, depth: 2.1 mm)
+  // LINE 端子の口が通る窓
+  sketch line_hole_plan on xz(-35.55 mm) { r = slot(from: [-13.4 mm, 5 mm], to: [-13.4 mm, 12.1 mm], width: 6 mm) }
+  line_window = cut(line_hole_plan, depth: 3.2 mm)
+  // 電池のリード線を基板の前の縁から J7 へ回す溝。外へは抜けない
+  sketch wire_plan on xy(17 mm) { r = rect(9 mm, 1.2 mm, center: [-15.5 mm, -36.15 mm], corner: 0.3 mm) }
+  wire_groove = cut(wire_plan, depth: 17 mm - rim_z + 0.5 mm)
+  // 縦向きの J7 とプラグに当たらないよう、左手前の柱を平らにそぐ
+  // rough: J7 の位置は仮（中心 x -14.6、y -32.4）
+  sketch plug_plan on xy(roof_z) { r = rect(3 mm, 10 mm, center: [-17.7 mm, -31.4 mm]) }
+  plug_relief = cut(plug_plan, depth: roof_z - board_top)
+  // 表示器の J8 とプラグに当たらないよう、右奥の柱の角を平らにそぐ
+  // why: ねじ頭のまわりを薄くしないよう、プラグの少し上で止める
+  sketch j8_relief_plan on xy(15.6 mm) { r = rect(11.8 mm, 6.35 mm, center: [15.9 mm, 25.175 mm]) }
+  j8_relief = cut(j8_relief_plan, depth: 15.6 mm - board_top)
+  // GROVE プラグをつまむためのくぼみ
+  sketch grove_plan on xz(-36.65 mm) { r = rect(14 mm, 9.7 mm, center: [0.4 mm, 12.35 mm], corner: 1.5 mm) }
+  grove_recess = cut(grove_plan, depth: 2.1 mm)
+  // GROVE プラグが通る窓
+  sketch grove_hole_plan on xz(-35.55 mm) { r = rect(11.4 mm, 8.4 mm, center: [0.4 mm, 11.2 mm]) }
+  grove_window = cut(grove_hole_plan, depth: 3.2 mm)
+  // USB-C プラグの樹脂部がそのまま入る開口
+  sketch usbc_plan on xz(38.5 mm) { r = rect(13.2 mm, 7.6 mm, center: [1.45 mm, 12.2 mm], corner: 2 mm) }
+  usbc_window = cut(usbc_plan, depth: 3 mm)
+
+  // ボタンは側壁から天板へ続く L 字のキーにする。天板側がしなるので、積層の弱い向きに曲げずに済む
+  // why: 側壁だけのばね板は計算で強度が足りなかった
+  sketch key_slit_plan on xy(top_z) {
+    right_slits = repeat(rect(12.5 mm, 0.8 mm), at: [[23.75 mm, 16.05 mm], [23.75 mm, 20.95 mm], [23.75 mm, 26.75 mm]])
+    left_slits = repeat(rect(12.5 mm, 0.8 mm), at: [[-23.75 mm, 21.6 mm], [-23.75 mm, 26.7 mm]])
+  }
+  key_slits = cut(key_slit_plan, depth: roof_t + 0.4 mm)
+  // キーの両脇の切れ目を側壁の下端まで続ける
+  sketch wall_slit_plan on xy(top_z) {
+    right_slits = repeat(rect(2.7 mm, 0.8 mm), at: [[28.65 mm, 16.05 mm], [28.65 mm, 20.95 mm], [28.65 mm, 26.75 mm]])
+    left_slits = repeat(rect(2.7 mm, 0.8 mm), at: [[-28.65 mm, 21.6 mm], [-28.65 mm, 26.7 mm]])
+  }
+  wall_slits = cut(wall_slit_plan, depth: top_z - rim_z + 0.5 mm)
+  // 天板のしなる部分を裏から薄くする
+  sketch flex_plan on xy(top_z - flex_t) {
+    right = rect(10 mm, 10.2 mm, center: [22.5 mm, 21.4 mm])
+    left = rect(10 mm, 4.7 mm, center: [-22.5 mm, 24.15 mm])
+  }
+  flex = cut(flex_plan, depth: roof_t - flex_t + 0.3 mm)
+  // キーが内側へ動いても基板に当たらない逃げ
+  sketch clear_plan on xy(roof_z - 1 mm) {
+    right = rect(1.5 mm, 10.7 mm, center: [27.15 mm, 21.4 mm])
+    left = rect(1.5 mm, 5.1 mm, center: [-27.15 mm, 24.15 mm])
+  }
+  clear = cut(clear_plan, depth: roof_z - 1 mm - rim_z + 0.5 mm)
+  // スイッチを押す突起。押していないときは 0.2 mm 離す
+  sketch nub_right_plan on yz(27.65 mm) { nubs = rect(3 mm, 1.6 mm, center: [18.25 mm, 10.85 mm]) + rect(3 mm, 1.6 mm, center: [24.05 mm, 10.85 mm]) }
+  nubs_right = extrude(nub_right_plan, 1.2 mm)
+  // 指が触れる外側のふくらみ
+  sketch pad_right_plan on yz(29.4 mm) { pads = slot(from: [18.5 mm, 11.4 mm], to: [18.5 mm, 13.4 mm], width: 3 mm) + slot(from: [23.85 mm, 11.4 mm], to: [23.85 mm, 13.4 mm], width: 3 mm) }
+  pads_right = extrude(pad_right_plan, 0.7 mm, draft: 25 deg)
+  // MODE スイッチを押す突起
+  sketch nub_left_plan on yz(-28.85 mm) { nub = rect(2.8 mm, 1.6 mm, center: [24.7 mm, 10.85 mm]) }
+  nub_left = extrude(nub_left_plan, 1.2 mm)
+  // MODE の外側のふくらみ
+  sketch pad_left_plan on yz(-29.4 mm) { pad = slot(from: [24.15 mm, 11.4 mm], to: [24.15 mm, 13.4 mm], width: 3 mm) }
+  pad_left = extrude(pad_left_plan, 0.7 mm, down: true, draft: 25 deg)
+
+  // アクリル板の位置を決める枠。天板の裏に出す
+  sketch window_frame_plan on xy(roof_z + 0.5 mm) { frame_outline = rect(win_w + 2 * win_gap + 3.2 mm, win_l + 2 * win_gap + 3.2 mm, center: [0, win_y], corner: win_r + win_gap + 1.6 mm) }
+  window_frame = extrude(window_frame_plan, 1.7 mm, down: true)
+  // アクリル板を裏からはめるくぼみ
+  // why: 裏からはめると切り口が縁に隠れ、天面を下にしてサポートなしで印刷できる
+  sketch window_pocket_plan on xy(top_z - lip_t) { pocket_outline = rect(win_w + 2 * win_gap, win_l + 2 * win_gap, center: [0, win_y], corner: win_r + win_gap) }
+  window_pocket = cut(window_pocket_plan, depth: 4 mm)
+  // 外から見える窓。表示器のガラスよりわずかに小さくし、点灯範囲のずれに余裕を持たせる
+  sketch window_open_plan on xy(top_z) { open_outline = rect(win_w - 2 * win_lip, win_l - 2 * win_lip, center: [0, win_y], corner: 2 mm) }
+  window_open = cut(window_open_plan, depth: lip_t + 0.5 mm)
+  // 縁を斜めに落とし、板の段差を浅く見せる
+  window_bevel = chamfer(edges(window_open.walls, body.top), 0.6 mm)
+
+  // 昔のパソコン風の溝
+  sketch groove_plan on xy(top_z) { g = repeat(slot(from: [-15.5 mm, 0], to: [15.5 mm, 0], width: 1.8 mm), at: row(from: [0, -30 mm], to: [0, -10 mm], count: 6)) }
+  grooves = cut(groove_plan, depth: 0.6 mm)
+  // 溝の中央だけを貫通させた通気口。熱くなる USB-C 側、Stamp の真上に置く
+  sketch vent_plan on xy(top_z) { v = repeat(slot(from: [-12 mm, 0], to: [12 mm, 0], width: 1.8 mm), at: row(from: [0, -30 mm], to: [0, -10 mm], count: 6)) }
+  roof_vents = cut(vent_plan, depth: roof_t + 0.5 mm)
+  // 端子とボタンの名前
+  sketch label_plan on xy(top_z) {
+    a = text("MODE", height: 2.2 mm, stroke: 0.44 mm, at: [-27 mm, 23.1 mm], align: left)
+    b = text("SD", height: 2.4 mm, stroke: 0.48 mm, at: [-27 mm, -1 mm], align: left)
+    c = text("USB", height: 2.4 mm, stroke: 0.48 mm, at: [-27 mm, -19.35 mm], align: left)
+    d = text("RESET", height: 2.4 mm, stroke: 0.48 mm, at: [27 mm, 22.7 mm], align: right)
+    e = text("BOOT", height: 2.2 mm, stroke: 0.44 mm, at: [27 mm, 17.4 mm], align: right)
+    f = text("HDMI", height: 2.4 mm, stroke: 0.48 mm, at: [27 mm, 3.7 mm], align: right)
+    g = text("LINE", height: 2.4 mm, stroke: 0.48 mm, at: [-13.4 mm, 33.2 mm], align: center)
+    h = text("I2C", height: 2.4 mm, stroke: 0.48 mm, at: [0.4 mm, 33.2 mm], align: center)
+    i = text("USB-C", height: 2.4 mm, stroke: 0.48 mm, at: [1.45 mm, -35.2 mm], align: center)
+  }
+  labels = cut(label_plan, depth: 0.4 mm)
+  // 基板名。窓と通気口の間に置く
+  sketch name_plan on xy(top_z) { n = text("narya v4", height: 3 mm, font: bold, at: [0, -7.6 mm], align: center) }
+  name = cut(name_plan, depth: 0.4 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame screw_seats = axis(screw_holes, at: screw_holes.counterbore_floor)
+  frame window_seat = place(origin: [0, win_y, top_z - lip_t], z: [0, 0, 1])
+  // アクリル板の裏の面。ここに両面テープと表示器が付く
+  frame tape_seat = place(origin: [0, win_y, top_z - lip_t - win_t], z: [0, 0, 1])
+  frame print_bed = place(body.top, at: [0, 0])
+}

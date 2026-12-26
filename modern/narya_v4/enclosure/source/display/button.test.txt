@@ -1,0 +1,54 @@
+{
+ "title": "Test button",
+ "format": "5.159",
+ "target": 2,
+ "body": "main.asm#lid",
+ "inputs": [
+  "lid.flex_t",
+  "lid.top_z",
+  "lid.roof_t"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=d15wfrje2166136261;axis=z;parts=2blx4,1,1 bpv4o,1,0 czyni,4,4 fw2b1,1,1 gapbc,1,1 gzcab,4,0 hplxq,1,1 n3vd3,1,1 ol8sp,1,1 qusya,1,1 qzcps,1,1;2blx4:contact=-30.1,30.1,-12.6,12.6 -37.8,37.8,-5,22.4 9.3,20.5,10.8,17.3;czyni:contact=-30.1,30.1,-25.7,-25.7,20.3,20.3,-20.3,-20.3,25.8,25.8 -37.8,37.8,-34,-34,28.5,28.5,-28.5,-28.5,34,34 9.3,20.5,9.3,9.3,9.3,9.3,19.4,19.4,19.4,19.4;fw2b1:contact=-30.1,30.1,-4.3,19.8 -37.8,37.8,12.8,27.2 9.3,20.5,10.9,17.5;gapbc:contact=-30.1,30.1,-12.4,12.4 -37.8,37.8,-0.4,16.4 9.3,20.5,17.3,17.5;hplxq:contact=-30.1,30.1,-28,28 -37.8,37.8,-35.8,36.1 9.3,20.5,9.6,17.1;n3vd3:contact=-30.1,30.1,-9.9,14.1 -37.8,37.8,2.2,21.5 9.3,20.5,9.6,10.5;ol8sp:contact=-30.1,30.1,-29.5,29.5 -37.8,37.8,-37.8,37.8 9.3,20.5,9.3,9.3;qusya:contact=-30.1,30.1,-27,27 -37.8,37.8,-35.3,35.3 9.3,20.5,9.3,10.6;qzcps:contact=-30.1,30.1,-14,14 -37.8,37.8,-2,18 9.3,20.5,17.5,19.5;ol8sp:material=PETG;qusya:material=FR4;hplxq:material=304 stainless;czyni:material=304 stainless;lid.flex_t @ lid.flex_t:mm1:1.4 @ lid.flex_t=1.4;lid.top_z @ lid.top_z:mm1:20.5 @ lid.top_z=20.5;lid.roof_t @ lid.roof_t:mm1:2 @ lid.roof_t=2;qusya:layout=3810,0,0,0,9.3,60.2,75.5,11.2;hplxq:layout=4030,0,0,0.1,13.3,60.2,75.5,11.2;#=1458f04",
+  "touches": "0=1;0:ol8sp=1;0:qusya=1;0:hplxq=1;0:czyni=0.92;1=0;2=1;2:qusya=0.97;2:hplxq=1",
+  "strength": "formed=",
+  "answer": "source=d15wfrje2166136261;axis=z;solid=3811223050;strength=3627942582;up=[0,0,1];asked=815198412;seconds=38"
+ },
+ "partBox": [
+  [-30.1,-37.75,9.3],
+  [30.1,37.75,20.5]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": 0,
+ "clamps": [
+  {
+   "name": "基板に当たる柱",
+   "faces": [
+    "post_tip flat [0,0,-1] from [19.6,27.87,9.6] to [27.5,35.75,9.6] 0t7z-seke-54-kqfv-jxhd-@niib",
+    "post_tip flat [0,0,-1] from [-27.5,27.85,9.6] to [-19.6,35.75,9.6] 0t7z-bkrc-55-7npe-zdou-@niib",
+    "post_tip flat [0,0,-1] from [-27.5,-35.75,9.6] to [-19.6,-27.85,9.6] 0t7z-lbb2-55-jxhd-kqfv-@niib",
+    "post_tip flat [0,0,-1] from [19.61,-35.75,9.6] to [27.5,-27.85,9.6] 0t7z-em1k-53-zdou-7npe-@niib"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "指で強く押す",
+   "faces": [
+    "pads_right flat [1,0,0] from [30.1,22.68,10.23] to [30.1,25.02,14.57] 0t7z-o4ff-88-n1xh-@qwrx"
+   ],
+   "force": ["-10 N",0,0],
+   "supports": false
+  },
+  {
+   "name": "スイッチが受ける力",
+   "faces": [
+    "nubs_right flat [-1,0,0] from [27.65,22.55,10.05] to [27.65,25.55,11.65] 0t7z-o4ff-100-4z5y-@xcpg"
+   ],
+   "force": ["7.2 N",0,0],
+   "supports": false
+  }
+ ]
+}

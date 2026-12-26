@@ -1,0 +1,657 @@
+{
+ "title": "Try it",
+ "about": "机の上でケーブルを挿し、ねじとナットの挟み込みを分解して見る",
+ "show": "world",
+ "format": "4.159",
+ "physics": 8,
+ "result": "illustrated",
+ "place": "desk",
+ "design": {
+  "fixed": true,
+  "hollow": [
+   "lid"
+  ],
+  "bends": [
+   {
+    "part": "lid",
+    "from": [
+     "17 mm",
+     "16.4 mm",
+     "9 mm"
+    ],
+    "to": [
+     "33 mm",
+     "26.4 mm",
+     "21 mm"
+    ]
+   }
+  ]
+ },
+ "grips": {
+  "hdmi": {
+   "kind": "pinch",
+   "at": [
+    "24 mm",
+    0,
+    0
+   ],
+   "from": [
+    0.55,
+    -0.83,
+    0
+   ],
+   "thumb": [
+    0,
+    0,
+    1
+   ]
+  }
+ },
+ "props": {
+  "monitor": {
+   "fixed": true,
+   "at": [
+    "10 mm",
+    "150 mm",
+    "85 mm"
+   ],
+   "material": "ABS",
+   "shapes": [
+    {
+     "box": [
+      "196 mm",
+      "8 mm",
+      "122 mm"
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "color": "#2b2f36",
+     "finish": "matte",
+     "round": "3 mm"
+    },
+    {
+     "box": [
+      "184 mm",
+      "1 mm",
+      "110 mm"
+     ],
+     "at": [
+      0,
+      "-4.4 mm",
+      0
+     ],
+     "color": "#10141f",
+     "finish": "gloss"
+    },
+    {
+     "box": [
+      "26 mm",
+      "10 mm",
+      "60 mm"
+     ],
+     "at": [
+      0,
+      "8 mm",
+      "-50 mm"
+     ],
+     "color": "#2b2f36",
+     "finish": "matte"
+    },
+    {
+     "box": [
+      "100 mm",
+      "70 mm",
+      "5 mm"
+     ],
+     "at": [
+      0,
+      "10 mm",
+      "-82 mm"
+     ],
+     "color": "#2b2f36",
+     "finish": "matte",
+     "round": "2 mm"
+    }
+   ]
+  },
+  "mug": {
+   "model": "mug",
+   "at": [
+    "-135 mm",
+    "95 mm",
+    0
+   ]
+  }
+ },
+ "camera": {
+  "from": [
+   "-24 deg",
+   "24 deg"
+  ],
+  "at": [
+   "5 mm",
+   "30 mm",
+   "42 mm"
+  ],
+  "span": "300 mm"
+ },
+ "scenes": [
+  {
+   "title": "挿して起動",
+   "duration": "8.5 s",
+   "expect": [
+    "hdmi on bottom",
+    "usb on lid"
+   ],
+   "inputs": [
+    "lid.zmax >= 19 mm",
+    "lid.zmax <= 24 mm",
+    "bottom.xsize <= 62 mm",
+    "bottom.ysize <= 79 mm"
+   ],
+   "props": {
+    "picture": {
+     "fixed": true,
+     "at": [
+      "10 mm",
+      "150 mm",
+      "85 mm"
+     ],
+     "opacity": 0,
+     "shapes": [
+      {
+       "box": [
+        "24 mm",
+        "1 mm",
+        "20 mm"
+       ],
+       "at": [
+        "-60 mm",
+        "-5.4 mm",
+        "22 mm"
+       ],
+       "color": "#ff5a4f",
+       "finish": "glow"
+      },
+      {
+       "box": [
+        "24 mm",
+        "1 mm",
+        "20 mm"
+       ],
+       "at": [
+        "-30 mm",
+        "-5.4 mm",
+        "22 mm"
+       ],
+       "color": "#ffb52e",
+       "finish": "glow"
+      },
+      {
+       "box": [
+        "24 mm",
+        "1 mm",
+        "20 mm"
+       ],
+       "at": [
+        0,
+        "-5.4 mm",
+        "22 mm"
+       ],
+       "color": "#37c871",
+       "finish": "glow"
+      },
+      {
+       "box": [
+        "24 mm",
+        "1 mm",
+        "20 mm"
+       ],
+       "at": [
+        "30 mm",
+        "-5.4 mm",
+        "22 mm"
+       ],
+       "color": "#3d8bff",
+       "finish": "glow"
+      },
+      {
+       "box": [
+        "24 mm",
+        "1 mm",
+        "20 mm"
+       ],
+       "at": [
+        "60 mm",
+        "-5.4 mm",
+        "22 mm"
+       ],
+       "color": "#a86bff",
+       "finish": "glow"
+      },
+      {
+       "box": [
+        "150 mm",
+        "1 mm",
+        "5 mm"
+       ],
+       "at": [
+        0,
+        "-5.4 mm",
+        "44 mm"
+       ],
+       "color": "#dfe8ff",
+       "finish": "glow"
+      },
+      {
+       "box": [
+        "96 mm",
+        "1 mm",
+        "5 mm"
+       ],
+       "at": [
+        "-27 mm",
+        "-5.4 mm",
+        "-2 mm"
+       ],
+       "color": "#7fe0ff",
+       "finish": "glow"
+      },
+      {
+       "box": [
+        "120 mm",
+        "1 mm",
+        "5 mm"
+       ],
+       "at": [
+        "-15 mm",
+        "-5.4 mm",
+        "-14 mm"
+       ],
+       "color": "#7fe0ff",
+       "finish": "glow"
+      },
+      {
+       "box": [
+        "60 mm",
+        "1 mm",
+        "5 mm"
+       ],
+       "at": [
+        "-45 mm",
+        "-5.4 mm",
+        "-26 mm"
+       ],
+       "color": "#ffd36b",
+       "finish": "glow"
+      }
+     ]
+    },
+    "hdmi": {
+     "mass": "25 g",
+     "material": "PVC",
+     "at": [
+      "95 mm",
+      "4.75 mm",
+      "5.6 mm"
+     ],
+     "shapes": [
+      {
+       "box": [
+        "9 mm",
+        "13.9 mm",
+        "4.4 mm"
+       ],
+       "at": [
+        "-4.5 mm",
+        0,
+        0
+       ],
+       "color": "#c9ccd1",
+       "finish": "metal",
+       "ghost": true
+      },
+      {
+       "box": [
+        "38 mm",
+        "20 mm",
+        "10.5 mm"
+       ],
+       "at": [
+        "19.0 mm",
+        0,
+        0
+       ],
+       "color": "#33373d",
+       "finish": "matte",
+       "round": "2.5 mm"
+      },
+      {
+       "tube": [
+        [
+         "38 mm",
+         0,
+         0
+        ],
+        [
+         "62 mm",
+         "3 mm",
+         "1 mm"
+        ],
+        [
+         "82 mm",
+         "40 mm",
+         "-1 mm"
+        ],
+        [
+         "60 mm",
+         "110 mm",
+         "-2 mm"
+        ],
+        [
+         "-30 mm",
+         "170 mm",
+         0
+        ]
+       ],
+       "d": "5.5 mm",
+       "color": "#33373d",
+       "ghost": true
+      }
+     ]
+    },
+    "usb": {
+     "mass": "10 g",
+     "material": "ABS",
+     "at": [
+      "-85 mm",
+      "-18.35 mm",
+      "4.6 mm"
+     ],
+     "shapes": [
+      {
+       "box": [
+        "12 mm",
+        "12 mm",
+        "4.5 mm"
+       ],
+       "at": [
+        "6 mm",
+        0,
+        0
+       ],
+       "color": "#c9ccd1",
+       "finish": "metal",
+       "ghost": true
+      },
+      {
+       "box": [
+        "34 mm",
+        "17 mm",
+        "8.5 mm"
+       ],
+       "at": [
+        "-17 mm",
+        0,
+        0
+       ],
+       "color": "#e8503f",
+       "finish": "matte",
+       "round": "3 mm"
+      }
+     ]
+    }
+   },
+   "steps": [
+    {
+     "t": "0.5 s",
+     "for": "1.6 s",
+     "carry": "hdmi",
+     "to": [
+      "29.2 mm",
+      "4.75 mm",
+      "12.55 mm"
+     ],
+     "lift": 0,
+     "hold": "0.3 s",
+     "button": "HDMIを挿す"
+    },
+    {
+     "t": "2.4 s",
+     "for": "999 s",
+     "carry": "hdmi",
+     "to": [
+      "29.2 mm",
+      "4.75 mm",
+      "12.55 mm"
+     ],
+     "lift": 0,
+     "hand": false,
+     "hold": "999 s"
+    },
+    {
+     "t": "2.5 s",
+     "for": "0.5 s",
+     "change": "picture",
+     "opacity": 1
+    },
+    {
+     "t": "3.6 s",
+     "for": "1.4 s",
+     "carry": "usb",
+     "to": [
+      "-29.2 mm",
+      "-18.35 mm",
+      "13.45 mm"
+     ],
+     "lift": 0,
+     "hand": false,
+     "hold": "0.3 s",
+     "button": "USBを挿す"
+    },
+    {
+     "t": "5.3 s",
+     "for": "999 s",
+     "carry": "usb",
+     "to": [
+      "-29.2 mm",
+      "-18.35 mm",
+      "13.45 mm"
+     ],
+     "lift": 0,
+     "hand": false,
+     "hold": "999 s"
+    },
+    {
+     "t": "6.6 s",
+     "for": "0.8 s",
+     "push": [
+      "lid",
+      "lid.xmax",
+      "23.85 mm",
+      "12.0 mm"
+     ],
+     "force": [
+      "-3 N",
+      0,
+      0
+     ],
+     "ramp": "0.3 s",
+     "button": "RESETを押す"
+    },
+    {
+     "t": "7.0 s",
+     "for": "0.1 s",
+     "change": "picture",
+     "opacity": 0
+    },
+    {
+     "t": "7.6 s",
+     "for": "0.5 s",
+     "change": "picture",
+     "opacity": 1
+    }
+   ]
+  },
+  {
+   "title": "分解と組み立て",
+   "duration": "10 s",
+   "expect": [
+    "joint of lid_drop under 0.5 mm",
+    "joint of board_drop under 0.5 mm"
+   ],
+   "inputs": [],
+   "camera": {
+    "from": [
+     "-32 deg",
+     "18 deg"
+    ],
+    "at": [
+     0,
+     0,
+     "46 mm"
+    ],
+    "span": "230 mm"
+   },
+   "steps": [
+    {
+     "t": "0.4 s",
+     "for": "0.5 s",
+     "change": "lid",
+     "opacity": 0.25,
+     "button": "中を透かす"
+    },
+    {
+     "t": "0.4 s",
+     "for": "0.5 s",
+     "change": "bottom",
+     "opacity": 0.25
+    },
+    {
+     "t": "2.2 s",
+     "for": "0.5 s",
+     "change": "lid",
+     "opacity": 1,
+     "button": "元に戻す"
+    },
+    {
+     "t": "2.2 s",
+     "for": "0.5 s",
+     "change": "bottom",
+     "opacity": 1
+    },
+    {
+     "t": "3.2 s",
+     "for": "1 s",
+     "change": "screws[0]",
+     "shift": [
+      0,
+      0,
+      "26 mm"
+     ],
+     "button": "分解する"
+    },
+    {
+     "t": "3.2 s",
+     "for": "1 s",
+     "change": "screws[1]",
+     "shift": [
+      0,
+      0,
+      "26 mm"
+     ]
+    },
+    {
+     "t": "3.2 s",
+     "for": "1 s",
+     "change": "screws[2]",
+     "shift": [
+      0,
+      0,
+      "26 mm"
+     ]
+    },
+    {
+     "t": "3.2 s",
+     "for": "1 s",
+     "change": "screws[3]",
+     "shift": [
+      0,
+      0,
+      "26 mm"
+     ]
+    },
+    {
+     "t": "4 s",
+     "for": "1.2 s",
+     "drive": "lid_drop",
+     "to": "30 mm",
+     "hold": "999 s"
+    },
+    {
+     "t": "4.8 s",
+     "for": "1.2 s",
+     "drive": "board_drop",
+     "to": "22 mm",
+     "hold": "999 s"
+    },
+    {
+     "t": "7 s",
+     "for": "1 s",
+     "drive": "board_drop",
+     "to": 0,
+     "button": "組み立てる"
+    },
+    {
+     "t": "7.7 s",
+     "for": "1.1 s",
+     "drive": "lid_drop",
+     "to": 0
+    },
+    {
+     "t": "8.8 s",
+     "for": "0.9 s",
+     "change": "screws[0]",
+     "shift": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": "8.8 s",
+     "for": "0.9 s",
+     "change": "screws[1]",
+     "shift": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": "8.8 s",
+     "for": "0.9 s",
+     "change": "screws[2]",
+     "shift": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": "8.8 s",
+     "for": "0.9 s",
+     "change": "screws[3]",
+     "shift": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  }
+ ]
+}

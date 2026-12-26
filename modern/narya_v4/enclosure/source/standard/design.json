@@ -1,0 +1,5 @@
+{"v":1,"createdOnFiles":{"v":1,"at":"2026-12-25T22:47:51Z"},"title":"narya_v4 挟み込みケース","units":"engineering","couldInjure":true,"risks":[],"suggest":[
+ {"title":"Try it","about":"ふたを開け閉めし、ボタンを押す"},
+ {"title":"Build it","about":"印刷して、ねじ4本で組み立てる"},
+ {"title":"Test button","about":"ボタンのばね板は折れないか"},
+ {"title":"Test corner","about":"ねじの締めすぎで割れないか"}]}

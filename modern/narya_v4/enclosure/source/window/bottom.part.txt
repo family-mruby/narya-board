@@ -1,0 +1,107 @@
+partdown 3
+part "下ケース" {
+  material "PETG"
+  color "#77726b"
+  made by print(walls: 4, infill: 25)
+  or made by print(process: "SLS"), material "PA12"
+
+  param wall = 2 mm in 1.6..3 mm "側壁の厚さ"
+  param floor_t = 2 mm in 1.6..3 mm "底の厚さ"
+  // rough: 一般的な M3 ナット（二面幅 5.32 から 5.5、高さ 2.4）を想定。印刷機に合わせて調整する
+  param nut_af = 5.9 mm in 5.7..6.1 mm "六角穴の幅"
+  param nut_top = 3 mm in 2.8..3.2 mm "六角穴の深さ"
+  // rough: 中心からリブの先までの距離。ナットの半幅 2.66 から 2.75 より小さくして軽く押さえる。きついときは増やす
+  param nut_grip = 2.58 mm in 2.5..2.8 mm "ナットを押さえるリブの位置"
+  param screw_d = 3.4 mm in 3.2..3.8 mm "ねじ穴の直径"
+  // rough: 被覆済みでリード線付きの CR2032 を直径 21 と仮定した。実物で確かめる
+  param cell_d = 21.6 mm in 20.4..23 mm "電池受けの内径"
+  // rough: 被覆と裏のテープを含む厚さの仮定。押さえの高さはこの値で決まる。実物で確かめる
+  param cell_t = 4.5 mm in 3.6..4.7 mm "電池の厚さ"
+
+  let rim_z = 9 mm
+  let cell_x = -15.4 mm
+  let cell_y = 7.5 mm
+  let cell_r = cell_d / 2
+  let clip_z = floor_t + cell_t + 0.4 mm
+  let board_z = 8 mm
+  let in_x = 55 mm
+  let in_y = 71.5 mm
+  let posts = [[23 mm, 31.25 mm], [-23 mm, 31.25 mm], [-23 mm, -31.25 mm], [23 mm, -31.25 mm]]
+  let corner_fill = formula(r, is: repeat(circle(r: r), at: posts) + repeat(rect(5.2 mm, 5.2 mm, corner: 0.5 mm), at: grid(center: [0, 0], count: [2, 2], step: [51.2 mm, 67.7 mm])))
+
+  // 外形。基板の外周に 0.5 mm のすき間を取る
+  sketch outer_plan on xy { outline = rect(in_x + 2 * wall, in_y + 2 * wall, corner: 6.5 mm) }
+  body = extrude(outer_plan, rim_z)
+  // 机に当たる角を落とし、印刷 1 層目の広がりも逃がす
+  foot_edge = chamfer(edges(body.bottom, body.sides), 1 mm)
+  // 基板の裏に出る端子の足と、電池の入る空間
+  sketch cavity_plan on xy(rim_z) { outline = rect(in_x, in_y, corner: 4.5 mm) }
+  cavity = cut(cavity_plan, depth: rim_z - floor_t)
+  // 裏の六角穴を包む太い柱
+  sketch post_low_plan on xy(floor_t - 0.5 mm) { outline = corner_fill(4.6 mm) & rect(in_x + 1 mm, in_y + 1 mm, corner: 5 mm) }
+  post_low = extrude(post_low_plan, 4.8 mm)
+  // 基板に当たる部分は、配線禁止の範囲（半径 3.4 mm）に収める
+  sketch post_top_plan on xy(floor_t + 3.5 mm) { outline = corner_fill(3.4 mm) & rect(in_x + 1 mm, in_y + 1 mm, corner: 5 mm) }
+  post_top = extrude(post_top_plan, board_z - floor_t - 3.5 mm)
+  // M3 ねじが通る穴。ナットを上から押し出すときにも使う
+  screw_holes = hole(post_top.end, at: posts, d: screw_d)
+  // 裏からナットをはめる六角穴。角が回り止めになる
+  sketch nut_plan on xy(nut_top) { pockets = repeat(ngon(6, across: nut_af), at: posts) }
+  nut_pockets = cut(nut_plan, depth: nut_top + 0.1 mm)
+  // 六角穴の入口を広げ、ナットを入れやすくする
+  // why: 印刷 1 層目の広がりで入口がきつくなるのも防ぐ
+  sketch mouth_plan on xy(0.4 mm) { mouths = repeat(ngon(6, across: nut_af + 0.6 mm), at: posts) }
+  nut_mouths = cut(mouth_plan, depth: 0.5 mm)
+  // つぶれてナットを軽く押さえる細いリブ。1 つの穴に 3 本
+  // why: 組み立て中にナットが落ちるのを防ぐねらい。ねじの先で押せば抜ける
+  sketch rib_plan on xy(0.8 mm) {
+    ribs = repeat(polygon([[(0) * nut_grip + 0.200 mm, (1) * nut_grip + 0.000 mm], [(0) * nut_grip + -0.200 mm, (1) * nut_grip + 0.000 mm], [(0) * 3.1 mm + -0.450 mm, (1) * 3.1 mm + 0.000 mm], [(0) * 3.1 mm + 0.450 mm, (1) * 3.1 mm + 0.000 mm]]) + polygon([[(-0.866) * nut_grip + -0.100 mm, (-0.5) * nut_grip + 0.173 mm], [(-0.866) * nut_grip + 0.100 mm, (-0.5) * nut_grip + -0.173 mm], [(-0.866) * 3.1 mm + 0.225 mm, (-0.5) * 3.1 mm + -0.390 mm], [(-0.866) * 3.1 mm + -0.225 mm, (-0.5) * 3.1 mm + 0.390 mm]]) + polygon([[(0.866) * nut_grip + -0.100 mm, (-0.5) * nut_grip + -0.173 mm], [(0.866) * nut_grip + 0.100 mm, (-0.5) * nut_grip + 0.173 mm], [(0.866) * 3.1 mm + 0.225 mm, (-0.5) * 3.1 mm + 0.390 mm], [(0.866) * 3.1 mm + -0.225 mm, (-0.5) * 3.1 mm + -0.390 mm]]), at: posts)
+  }
+  nut_ribs = extrude(rib_plan, nut_top - 0.7 mm)
+  // 六角穴の天井をサポートなしで橋渡しする段 1
+  sketch bridge_one on xy(nut_top + 0.2 mm) { slots = repeat(rect(screw_d, nut_af - 0.2 mm), at: posts) }
+  bridge_a = cut(bridge_one, depth: 0.4 mm)
+  // 橋渡しの段 2
+  sketch bridge_two on xy(nut_top + 0.4 mm) { squares = repeat(rect(screw_d, screw_d), at: posts) }
+  bridge_b = cut(bridge_two, depth: 0.4 mm)
+
+  // 電池受けの左側の壁。電池はここに当たるまで滑り込む
+  sketch cell_plan on xy(floor_t - 0.5 mm) { ring = (circle(d: cell_d + 2.4 mm, center: [cell_x, cell_y]) - circle(d: cell_d, center: [cell_x, cell_y])) & rect(8 mm, 14 mm, center: [cell_x - cell_r + 1.3 mm, cell_y]) & rect(in_x + 1 mm, in_y) }
+  cell_ring = extrude(cell_plan, 4 mm)
+  // 電池の前後の縁にかぶさる 2 本のレール。底に穴を開けずに電池を押さえる
+  // why: 電池が浮いて、基板裏のテストポイントに触れるのを防ぐねらい
+  sketch rail_plan on yz(cell_x - 7 mm) {
+    back = polygon([[cell_y + cell_r, floor_t - 0.5 mm], [cell_y + cell_r + 1.6 mm, floor_t - 0.5 mm], [cell_y + cell_r + 1.6 mm, 7.5 mm], [cell_y + cell_r - 1.3 mm, 7.5 mm], [cell_y + cell_r - 1.3 mm, clip_z], [cell_y + cell_r, clip_z]])
+    front = polygon([[cell_y - cell_r, floor_t - 0.5 mm], [cell_y - cell_r - 1.6 mm, floor_t - 0.5 mm], [cell_y - cell_r - 1.6 mm, 7.5 mm], [cell_y - cell_r + 1.3 mm, 7.5 mm], [cell_y - cell_r + 1.3 mm, clip_z], [cell_y - cell_r, clip_z]])
+  }
+  cell_rails = extrude(rail_plan, 9 mm)
+  // 滑り込んだ電池が右へ戻らないための低い段。電池の右側を少し持ち上げて越えさせる
+  sketch stop_plan on xy(floor_t - 0.5 mm) { stop = (circle(d: cell_d + 2.4 mm, center: [cell_x, cell_y]) - circle(d: cell_d, center: [cell_x, cell_y])) & rect(4 mm, 12 mm, center: [cell_x + cell_r, cell_y]) }
+  cell_stop = extrude(stop_plan, 1 mm)
+  // 電池のリード線を、基板の前の縁から上の J7 へ回す溝。外へは抜けない
+  sketch wire_plan on xy(rim_z) { r = rect(9 mm, 1.2 mm, center: [-15.5 mm, -36.15 mm], corner: 0.3 mm) }
+  wire_groove = cut(wire_plan, depth: 5 mm)
+
+  // HDMI プラグの樹脂部が入るくぼみ
+  sketch hdmi_plan on yz(30.5 mm) { r = rect(22.15 mm, 11.9 mm, center: [4.925 mm, 12.55 mm], corner: 1.5 mm) }
+  hdmi_recess = cut(hdmi_plan, depth: 2.1 mm)
+  // USB-A プラグの樹脂部が入るくぼみ
+  sketch usb_plan on yz(-28.4 mm) { r = rect(18.6 mm, 10.3 mm, center: [-18.35 mm, 13.45 mm], corner: 1.5 mm) }
+  usb_recess = cut(usb_plan, depth: 2.1 mm)
+  // microSD を爪で押し込める開口
+  sketch sd_plan on yz(-27.3 mm) { r = rect(15.6 mm, 6 mm, center: [0.05 mm, 10.5 mm], corner: 1 mm) }
+  sd_window = cut(sd_plan, depth: 3.2 mm)
+  // LINE プラグの胴が入る丸いくぼみ
+  sketch line_plan on xz(-36.65 mm) { r = circle(d: 11 mm, center: [-13.4 mm, 12.1 mm]) }
+  line_recess = cut(line_plan, depth: 2.1 mm)
+  // GROVE プラグをつまむためのくぼみ
+  sketch grove_plan on xz(-36.65 mm) { r = rect(14 mm, 9.7 mm, center: [0.4 mm, 12.35 mm], corner: 1.5 mm) }
+  grove_recess = cut(grove_plan, depth: 2.1 mm)
+  // USB-C プラグの樹脂部がそのまま入る開口
+  sketch usbc_plan on xz(38.5 mm) { r = rect(13.2 mm, 7.6 mm, center: [1.45 mm, 12.2 mm], corner: 2 mm) }
+  usbc_window = cut(usbc_plan, depth: 3 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame nut_seats = axis(screw_holes, at: body.bottom)
+  frame print_bed = place(body.bottom, at: [0, 0])
+}

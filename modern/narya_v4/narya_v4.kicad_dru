@@ -3,7 +3,7 @@
   (condition "A.NetName == '/DSI_*' || A.NetName == 'DSI_*'")
   (constraint skew (max 0.1mm) (within_diff_pairs)))
 (rule "TMDS_intra_pair_skew"
-  (condition "A.NetName == 'TMDS_*'")
+  (condition "A.NetName == '/HDMI/TMDS_*'")
   (constraint skew (max 0.1mm) (within_diff_pairs)))
 (rule "USB_intra_pair_skew"
   (condition "A.NetName == 'USBH_*'")
@@ -12,7 +12,7 @@
   (condition "A.NetName == 'DSI_*'")
   (constraint length (max 20mm)))
 (rule "TMDS_length"
-  (condition "A.NetName == 'TMDS_*'")
+  (condition "A.NetName == '/HDMI/TMDS_*'")
   (constraint length (min 7.6mm) (max 8.3mm)))
 (rule "through_hole_to_board_edge"
   (condition "A.Pad_Type == 'Through-hole'")

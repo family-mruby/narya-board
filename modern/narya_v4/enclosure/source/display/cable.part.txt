@@ -1,0 +1,31 @@
+partdown 3
+part "表示器ケーブル" {
+  material "PVC" (density: 1350 kg/m3)
+  color "#e9e6dc"
+  bought
+  designation "1.25 mm ピッチ 4 ピン 片側コネクタ付きケーブル（PicoBlade 互換）、長さ 80 mm 以上"
+
+  param pin_z = 11.6 mm in 8..18 mm "曲げたピンの高さ"
+  param screen_y = 8 mm in 0..12 mm "表示器の中心の前後位置"
+  param plug_top = 15.3 mm in 14..17 mm "プラグ上面の高さ"
+  // rough: 電線の曲がりは一例。実物は 80 mm あるので、残りは RESET と HDMI の間に折ってたたむ
+  let y0 = screen_y + 14.4 mm
+  let plug_y = 25.85 mm
+  let run_z = pin_z
+  let over_z = 17 mm
+
+  // J8 に上から挿すプラグ
+  sketch plug_plan on xy(plug_top) { plug_outline = rect(7 mm, 2.7 mm, center: [16.3 mm, plug_y]) }
+  plug = extrude(plug_plan, 4.4 mm, down: true)
+  // 左から GND、3V3、SCL、SDA。表示器側も同じ並びなので、線は交差しない
+  wire_gnd = tube(along: [[-3.81 mm, y0, pin_z], [-3.81 mm, 26.35 mm, run_z], [10.2 mm, 26.35 mm, run_z], [10.2 mm, 16.6 mm, run_z], [14.425 mm, 16.6 mm, run_z], [14.425 mm, 20.5 mm, 14.2 mm], [14.425 mm, 23 mm, over_z], [14.425 mm, plug_y, over_z], [14.425 mm, plug_y, plug_top - 0.6 mm]], d: 1 mm, bend: 1 mm)
+  wire_3v3 = tube(along: [[-1.27 mm, y0, pin_z], [-1.27 mm, 25.25 mm, run_z], [9.1 mm, 25.25 mm, run_z], [9.1 mm, 15.5 mm, run_z], [15.675 mm, 15.5 mm, run_z], [15.675 mm, 20.5 mm, 14.2 mm], [15.675 mm, 23 mm, over_z], [15.675 mm, plug_y, over_z], [15.675 mm, plug_y, plug_top - 0.6 mm]], d: 1 mm, bend: 1 mm)
+  wire_scl = tube(along: [[1.27 mm, y0, pin_z], [1.27 mm, 24.2 mm, run_z], [8 mm, 24.2 mm, run_z], [8 mm, 14.4 mm, run_z], [16.925 mm, 14.4 mm, run_z], [16.925 mm, 20.5 mm, 14.2 mm], [16.925 mm, 23 mm, over_z], [16.925 mm, plug_y, over_z], [16.925 mm, plug_y, plug_top - 0.6 mm]], d: 1 mm, bend: 1 mm)
+  wire_sda = tube(along: [[3.81 mm, y0, pin_z], [3.81 mm, 23.1 mm, run_z], [6.9 mm, 23.1 mm, run_z], [6.9 mm, 13.3 mm, run_z], [18.175 mm, 13.3 mm, run_z], [18.175 mm, 20.5 mm, 14.2 mm], [18.175 mm, 23 mm, over_z], [18.175 mm, plug_y, over_z], [18.175 mm, plug_y, plug_top - 0.6 mm]], d: 1 mm, bend: 0.6 mm)
+
+  color wire_gnd.sides "#2a2b2e"
+  color wire_3v3.sides "#d8402f"
+  color wire_scl.sides "#f0c02c"
+  color wire_sda.sides "#3a78d6"
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

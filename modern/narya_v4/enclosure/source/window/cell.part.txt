@@ -1,0 +1,12 @@
+partdown 3
+part "CR2032 電池（被覆・リード線付き）" {
+  material "304 stainless"
+  color "#d8b54a"
+  bought
+  designation "CR2032 リード線付き"
+  // rough: 被覆を含む外径 21、厚さ 4.5 と仮定した
+  mass 3.5 g
+  sketch plan on xy(2.1 mm) { r = circle(d: 21 mm, center: [-15.4 mm, 7.5 mm]) }
+  cell = extrude(plan, 4.5 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

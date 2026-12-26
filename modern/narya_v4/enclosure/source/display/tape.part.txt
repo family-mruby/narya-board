@@ -1,0 +1,19 @@
+partdown 3
+part "黒い両面テープ" {
+  material "PET" (density: 1200 kg/m3)
+  color "#17181b"
+  bought
+  designation "黒い薄手の両面テープ 厚さ {t:mm} mm、幅 1 mm と 2 mm"
+
+  // rough: 表示器の実物を見ていないので、ガラスと点灯範囲の寸法は同じ大きさの製品からの仮の値
+  param t = 0.2 mm in 0.1..0.5 mm "厚さ"
+  param w = 24.7 mm in 22..27 mm "外側の幅"
+  param l = 16.9 mm in 14..20 mm "外側の長さ"
+  param lit_dy = 1.5 mm in -2..2.5 mm "点灯範囲の中心のずれ"
+
+  // ガラスの縁だけに貼り、点灯範囲を避ける
+  sketch rim_plan on xy { rim = rect(w, l) - rect(22.3 mm, 11.9 mm, center: [0, lit_dy]) }
+  rim = extrude(rim_plan, t, down: true)
+  frame front = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame back = place(origin: [0, 0, -t], z: [0, 0, 1])
+}

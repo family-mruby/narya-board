@@ -1,0 +1,12 @@
+partdown 3
+part "M3 六角ナット" {
+  material "304 stainless"
+  color "#c4c7ca"
+  bought
+  designation "ISO 4032 M3"
+  // ケース底面から 0.6 mm 上にある
+  // 二面幅 5.5、高さ 2.4
+  sketch plan on xy { r = ngon(6, across: 5.5 mm) - circle(d: 2.6 mm) }
+  nut = extrude(plan, 2.4 mm, down: true)
+  frame seat = place(origin: [0, 0, 0.6 mm], z: [0, 0, 1])
+}
